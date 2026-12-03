@@ -154,6 +154,11 @@ enum SettingsKey {
     /// own settles to a stop in the Finished card's well instead of the plate
     /// filling (Lab/FinishingGesture.swift, since 1.1.0). On by default.
     static let finishingGesture = "finishingGesture"
+    /// Answer with a specimen moment (Lab/SpecimenMoments.swift, since
+    /// 1.1.8): a capsid assembles when a session finishes, a phage lands when
+    /// a reply goes, a plaque clears when a session stops with an error. On
+    /// by default; off, the wells are what they were.
+    static let specimenMoments = "specimenMoments"
     /// Quick Start's global key (`GlobalHotKey`), a `GlobalHotKey.Choice`
     /// raw value: "none" turns it off.
     static let quickStartKey = "quickStartKey"
@@ -214,6 +219,7 @@ enum SettingsKey {
             titleBarUsage: TitleBarUsage.fiveHour.rawValue,
             matchSpecimenToSession: true,
             finishingGesture: true,
+            specimenMoments: true,
             quickStartKey: "controlOptionCommandSpace",
             replyKey: "controlOptionCommandR",
             shortcutsMayAct: false,

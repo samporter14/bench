@@ -26,7 +26,9 @@ struct FinishedWell: View {
             FinishingSpecimenWell(run: run, tint: tint, now: gestures.now)
                 .id(FinishingGestures.id(of: session))
         } else {
-            FinishedPlateWell(tint: tint)
+            // No gesture of its own: the capsid assembles, or the plate fills
+            // with "Answer with a specimen moment" off. Never both.
+            CapsidOrPlateWell(session: session, tint: tint)
         }
     }
 }

@@ -16,6 +16,7 @@ struct SceneSettingsView: View {
     /// A specimen with a closing gesture settles to a stop when its session
     /// finishes (Lab/FinishingGesture.swift).
     @AppStorage(SettingsKey.finishingGesture) private var finishingGesture = true
+    @AppStorage(SettingsKey.specimenMoments) private var specimenMoments = true
     @AppStorage(SettingsKey.fullMotionInLowPower) private var fullMotionInLowPower = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
@@ -130,6 +131,7 @@ struct SceneSettingsView: View {
                     matchToSession
                     shortSequences
                     closingGesture
+                    specimenMomentsToggle
                     Toggle("Keep full frame rate in Low Power Mode", isOn: $fullMotionInLowPower)
                         .toggleStyle(.checkbox)
                 }
@@ -223,6 +225,25 @@ struct SceneSettingsView: View {
                 .padding(.leading, 20)
         }
     }
+
+    // MARK: Specimen moments
+
+    /// One checkbox and one line: the three moments that answer an event
+    /// (Lab/SpecimenMoments.swift). Off, the wells are what they were.
+    private var specimenMomentsToggle: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Toggle("Answer with a specimen moment", isOn: $specimenMoments)
+                .toggleStyle(.checkbox)
+            Text(Self.specimenMomentsLine)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.leading, 20)
+        }
+        .help(Self.specimenMomentsLine)
+    }
+
+    static let specimenMomentsLine = "A capsid assembles when a session finishes, a phage lands when your reply goes, a plaque clears when a session stops with an error."
 
     // MARK: Categories
 

@@ -591,7 +591,7 @@ private final class FakeDaemon {
                 return answer
             },
             approvedPause: .milliseconds(20))
-        dependencies.landed = { self.landings += 1 }
+        dependencies.landed = { _ in self.landings += 1 }
         dependencies.postLimit = postLimit
         dependencies.settleLimit = settleLimit
         return dependencies

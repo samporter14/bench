@@ -121,6 +121,9 @@ enum Demo {
         /// The working face with its plan's progress, which finishes after
         /// three seconds: the well stays as the face becomes its Finished card.
         case morph
+        /// The working face just after a reply to its session landed: the
+        /// phage lands in the well once, then the rotation (since 1.1.8).
+        case sent
         /// Since You Left (SinceYouLeft/SinceYouLeftDemo.swift): the sheet on a
         /// made-up return, in a plain window; `--step card` shows the panel's
         /// card instead. Nothing is read from Claude Science, and answering
@@ -350,6 +353,10 @@ enum Demo {
                     LabModel.shared.showDemo(working: [], cards: [PanelDemo.finish(working)])
                 }
             }
+        case .sent?:
+            let shown = PanelDemo.prepare(.progress)
+            if let working = shown.working.first { SpecimenMoments.shared.sent(working.id) }
+            showPanel(working: shown.working, cards: [])
         case .sinceYouLeft?:
             if sinceYouLeftStep == "card" {
                 let made = SinceYouLeftDemo.made()

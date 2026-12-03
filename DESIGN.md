@@ -78,6 +78,10 @@ third-party dependencies.
   - *The panel's well staying put* while the working face becomes its
     Finished card, or one card with a well becomes another: the words and
     buttons beside it rise 6 pt as they fade in (The panel, Layout).
+  - *Specimen moments* (since 1.1.8, Lab/SpecimenMoments.swift): a capsid
+    assembling in the Finished card's well, a phage landing in the working
+    well when a send lands, a plaque clearing in the failure card's well.
+    Each answers one event, plays once and rests; see Specimen moments.
   Haptics answer the same way, on a trackpad, and are not motion (Lab/
   SentFeedback.swift): `.alignment` as Compare's Wipe divider meets the
   centre or an edge, and `.levelChange` when an Approve or a reply from a
@@ -878,7 +882,10 @@ that ask, and the stack opened into rows, have no well and fade as before.
     Reply, or a permission request with Allow Once, Review or Deny. See
     Answering from the card. The question, and a permission request's title,
     take the same three lines as a plan's summary (two before 0.9.3).
-- **Stopped with an error (card, 360 wide, no well since 0.9.3).**
+- **Stopped with an error (card, 360 wide).** Since 1.0 (board 6 of the
+  mock-ups) it has the 88 pt well again, with the contaminated plate, still;
+  since 1.1.8 a plaque clears in it once instead (Specimen moments). The
+  header described next is the one it had from 0.9.3.
   - Status header: the warning triangle (19 pt, in clay text, in a 24 pt box
     hidden from VoiceOver) beside the caption in clay-text, "Stopped with an
     error"; then the title and the project, across the card's full width.
@@ -892,7 +899,9 @@ that ask, and the stack opened into rows, have no well and fade as before.
     reason takes. With no reason it is the card it always was. See Why it
     stopped.
 - **Finished.**
-  - Left well: the flask, still (the well stays on the cards that tell you
+  - Left well: a closing gesture (Finishing gestures), else, since 1.1.8,
+    the capsid assembling (Specimen moments), else the plate that fills.
+    Before 1.1.0, the flask, still (the well stays on the cards that tell you
     something, 0.9.3).
   - Caption: "Finished", then the duration and the tokens ("12m · 1.2M
     tokens"; times are written one way, below).
@@ -8522,6 +8531,97 @@ Settings → Specimens has one checkbox, "Finish with a closing gesture"
   light and dark, with `CAPSID_SNAPSHOT_DIR`). Not yet seen by eye on a real
   screen: the handover from the working specimen to the card in the panel's own
   spring, and occlusion (a covered panel simply runs its 0.9 s out of sight).
+
+## Specimen moments (Lab/SpecimenMoments.swift, since 1.1.8)
+
+Three small drawn moments answer an event with a specimen, in the panel's
+88 pt well. Like every motion in Capsid (Look → Motion) each plays once, never
+loops, rests on its last frame drawn once (its timeline is `FinishingSchedule`:
+a frame every 1/30 s and the last exactly at its end, then none, so no timer
+outlives it), and is off under Reduce Motion, in a still picture
+(`stillSpecimens`) and while the specimen holds a still (`SpecimenHold`).
+Settings → Specimens has one checkbox, "Answer with a specimen moment"
+(`specimenMoments`, on by default), whose line says: "A capsid assembles when a
+session finishes, a phage lands when your reply goes, a plaque clears when a
+session stops with an error." Off, the wells are exactly what they were.
+
+**Played once, for good** (`SpecimenMoments`, in memory, 32 kept). A well asks
+(`claim`) with a key when it is built, and the first ask decides: under Reduce
+Motion, a still or a hold, or with the setting off, the answer is no, now and
+later. A rebuilt view carries on from where the moment is; a card that comes
+back finds it over. The capsid's key is the finish's identity (the one
+`FinishingGestures` and Recent use: session and turn), the plaque's the
+failure's (`LabEvent(.failed)`), the phage's the session and the moment its send
+landed. Never two celebrations: a specimen with a closing gesture of its own
+keeps it (`FinishedWell` asks `FinishingGestures` first).
+
+- **Capsid assembly** (`CapsidAssembly`, 1.4 s; `CapsidOrPlateWell`). The
+  Finished card's well for a specimen with no closing gesture, in place of the
+  plate. A T=1 icosahedral capsid: a real icosahedron (vertices (0, ±1, ±φ)
+  and their cyclic permutations, 12 vertices, 20 equilateral faces, 30 edges),
+  projected orthographically with a 5-fold axis 12° off the view and a yaw of
+  −10° to +8° eased over the moment; back faces culled, front faces in ink at
+  8% with ink edges, each face drawn as its three identical subunits (lines
+  from its centroid to its corners: 3 × 20 = 60, the T=1 count). Nucleation and
+  growth: the five faces round the vertex nearest the viewer first (a
+  pentamer-like nucleus), then shells by adjacency, every face sharing an edge
+  with one already placed, nearer faces first; 0.065 s apart (the last five, on
+  the far side, with the fifteenth), each arriving from 0.25 of the radius out
+  along its normal at 1.1× size and settling on a damped spring (2.7% over).
+  A clay genome (a closed Lissajous strand at half the radius) shows through
+  the gaps from the start and dims as the front closes over it. Rest: the
+  closed capsid. Under Reduce Motion, a still or a hold: the closed capsid at
+  once; setting off: the plate that fills.
+- **Phage landing** (`PhageLanding`, 2.6 s, then a 0.3 s crossfade to the
+  rotation; `LandingWell`). When a send lands (`SentFeedback.landed(sessionID)`:
+  an Approve, a plan's changes or a reply from a card or the reply window),
+  `SpecimenMoments.sent` notes the session and the time. If that session is the
+  working face's head within 5 s (`landingWindow`), the working well plays the
+  phage once instead of the rotation; otherwise nothing plays. The panel is not
+  built while hidden or presenting, so a hidden panel plays nothing. T4 on a
+  Gram-negative envelope, in this order, each a named time the tests check:
+  the envelope (outer membrane, a thin dashed peptidoglycan layer, inner
+  membrane, cytoplasm below); the phage descends, a prolate head full of clay
+  DNA, a sheath of stacked segments round the inner tube, a hexagonal baseplate,
+  its long tail fibres folded up against the sheath (most are retracted before
+  binding: Hu et al. 2015, PNAS); the long fibres swing down, kinked at the knee,
+  and their tips touch the outer membrane first (`fibreContact` 0.70 s,
+  reversible binding) with the baseplate still 0.09 above it; the body lowers
+  with the tips pinned (`settled` 1.00), the baseplate opens from hexagon to
+  star (`baseplateStar` 1.14) and the short tail fibres unfold from under it and
+  bind (`shortFibresBind` 1.28, irreversible); only then the sheath contracts
+  from the baseplate up to 0.45 of its length (T4: 925 Å → about 420 Å;
+  `contractionStart` 1.36 to `tubeThrough` 1.62), the head and sheath move down
+  by what it lost and the rigid tube is driven through the outer membrane and
+  the peptidoglycan to the inner membrane; the DNA runs down the tube into the
+  cytoplasm as the head drains (`dnaStart` 1.68 to `dnaEnd` 2.30); rest on the
+  empty head. Simplified: two long fibres (of six) and two short ones (of six),
+  membranes as single lines that the tube crosses, no helical twist in the
+  sheath. `--demo sent` shows the working face with the phage playing.
+- **Plaque** (`PlaqueClearing`, 1.6 s; `PlaqueOrPlateWell`). The failure
+  card's well, in place of the still contaminated plate. A petri dish with a
+  lawn (ink at 12%, stippled with 130 rod-shaped cells from a fixed table); one
+  cell near the centre turns clay (0.15–0.35 s), swells and bursts (0.45 s) into
+  six clay progeny; the clear zone grows in three rounds of infection and lysis
+  (0.50–0.82, 0.88–1.20, 1.26–1.60 s), the cells at each new edge flashing clay
+  before it passes them, to rest at 45% of the lawn's radius with a crisp edge
+  and a few clay cells at the margin (actively infected, as at a real plaque's
+  edge). Under Reduce Motion, a still, a hold or with the setting off: the
+  contaminated plate, as before. The brief placed it in a 24 pt header box
+  beside a warning triangle; since 1.0 the failure card has the 88 pt well
+  and no triangle, so it plays there (the drawing also reads at 24 pt). The
+  activity list's rows, notifications and the phone keep their triangle.
+
+**Tests.** `CapsidAssemblyTests` (12 / 20 / 30, Euler, every face equilateral
+and wound outward, the order covers every face once from a pentamer and each new
+face shares an edge, the spring's overshoot), `PhageLandingTests` (the times in
+order, fibres touch first with the body above, baseplate down before the sheath
+moves, 0.45, the rigid tube reaches the inner membrane, the head empties only
+after), `PlaqueClearingTests` (radius never shrinks, rounds, 45%),
+`MomentScheduleTests` (no frames after the end), `SpecimenMomentsStoreTests`
+(setting, Reduce Motion, stills, holds, once for good, the landing window), and
+`SpecimenMomentsSnapshotTests` (strips, GIFs at 2× and the phage at 4×, the cards
+in place, light and dark, with `CAPSID_SNAPSHOT_DIR`).
 
 ## Since You Left (SinceYouLeft/, since 1.0)
 

@@ -18,9 +18,12 @@ enum Haptics {
 
 @MainActor
 enum SentFeedback {
-    /// An Approve or a Reply from a card went through: the tap and the sound.
-    static func landed() {
+    /// An Approve or a Reply from a card or the reply window went through:
+    /// the tap, the sound, and the phage when the session shows as working
+    /// (Lab/SpecimenMoments.swift).
+    static func landed(_ sessionID: String) {
         Haptics.levelChange()
         PanelSound.playSent()
+        SpecimenMoments.shared.sent(sessionID)
     }
 }
