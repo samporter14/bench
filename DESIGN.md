@@ -8557,7 +8557,10 @@ keeps it (`FinishedWell` asks `FinishingGestures` first).
 
 - **Capsid assembly** (`CapsidAssembly`, 1.4 s; `CapsidOrPlateWell`). The
   Finished card's well for a specimen with no closing gesture, in place of the
-  plate. A T=1 icosahedral capsid: a real icosahedron (vertices (0, ±1, ±φ)
+  plate, and only for a turn Claude Science reported as completed
+  (`SpecimenMoments.capsidPlays`, `SessionEnding.completed`): a cancelled or
+  replaced turn, or one with no ending reported, keeps the plate (Sam,
+  2026-12-03). A T=1 icosahedral capsid: a real icosahedron (vertices (0, ±1, ±φ)
   and their cyclic permutations, 12 vertices, 20 equilateral faces, 30 edges),
   projected orthographically with a 5-fold axis 12° off the view and a yaw of
   −10° to +8° eased over the moment; back faces culled, front faces in ink at

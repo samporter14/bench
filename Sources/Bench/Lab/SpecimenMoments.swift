@@ -68,6 +68,13 @@ final class SpecimenMoments: ObservableObject {
 
     // MARK: Keys
 
+    /// Whether a Finished card gets the capsid: only a turn Claude Science
+    /// reported as completed. A cancelled or replaced turn, or one with no
+    /// ending reported, keeps the plate that fills.
+    static func capsidPlays(for session: SessionStatus) -> Bool {
+        session.ending == .completed
+    }
+
     /// A Finished card's capsid: the finish's own identity (session and turn).
     static func capsidKey(_ session: SessionStatus) -> String {
         "capsid-" + FinishingGestures.id(of: session)
@@ -178,7 +185,7 @@ struct CapsidOrPlateWell: View {
     @AppStorage(SettingsKey.specimenMoments) private var setting = true
 
     var body: some View {
-        if moments.isOn() {
+        if moments.isOn(), SpecimenMoments.capsidPlays(for: session) {
             let allowed = SpecimenMoments.motionAllowed(reduceMotion: systemReduceMotion, still: stillSpecimens, holds: hold.holds)
             MomentWell(run: moments.claim(SpecimenMoments.capsidKey(session), allowed: allowed),
                        duration: CapsidAssembly.duration, now: moments.now) { context, size, elapsed in

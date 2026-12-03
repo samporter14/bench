@@ -266,6 +266,18 @@ struct SpecimenMomentsStoreTests {
         #expect(moments.claimLanding("still", allowed: true) != nil)
     }
 
+    @Test func onlyACompletedTurnGetsTheCapsid() {
+        let base = Self.session()
+        func ending(_ e: SessionEnding?) -> SessionStatus {
+            SessionStatus(id: base.id, projectID: base.projectID, projectName: base.projectName, title: base.title,
+                          state: .finished, updatedAt: base.updatedAt, startedAt: base.startedAt, ending: e)
+        }
+        #expect(SpecimenMoments.capsidPlays(for: ending(.completed)))
+        #expect(!SpecimenMoments.capsidPlays(for: ending(.cancelled)))
+        #expect(!SpecimenMoments.capsidPlays(for: ending(.replaced)))
+        #expect(!SpecimenMoments.capsidPlays(for: ending(nil)))
+    }
+
     @Test func aNewTurnIsANewMomentAndTheCapsidAndPlaqueKeysDiffer() {
         let a = Self.session()
         let b = SessionStatus(id: a.id, projectID: a.projectID, projectName: a.projectName, title: a.title, state: .finished,
