@@ -265,7 +265,7 @@ final class QuestionReplier: ObservableObject {
         /// Returns early when its task is cancelled.
         var wait: @MainActor (Duration) async -> Void = { try? await Task.sleep(for: $0) }
         /// A reply or a plan's changes went: a tap and the sent sound (Lab/SentFeedback.swift).
-        var landed: @MainActor () -> Void = SentFeedback.landed
+        var landed: @MainActor (String) -> Void = { SentFeedback.landed($0) }
 
         static func live() -> Dependencies {
             Dependencies(
@@ -887,7 +887,7 @@ final class QuestionReplier: ObservableObject {
         case .sent, .queued:
             reply.phase = .sent(result.sentence)
             planReplies[id] = reply
-            dependencies.landed()
+            dependencies.landed(id)
             settleCard(id, session: reply.session)
         case .changed:
             reply.phase = .closed(result.sentence == Sentence.planGone ? Sentence.planGone : Sentence.planChanged)
@@ -982,7 +982,7 @@ final class QuestionReplier: ObservableObject {
         case .sent:
             reply.phase = .sent(result.sentence)
             replies[id] = reply
-            dependencies.landed()
+            dependencies.landed(id)
             settleCard(id, session: reply.session)
         case .changed:
             // Read it again: a new question takes the old one's place; the

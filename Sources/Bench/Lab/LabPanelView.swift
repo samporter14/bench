@@ -386,11 +386,13 @@ struct LabPanelView: View {
             } else if usagePause.pause(for: session.id) != nil {
                 symbol("pause.circle")
             } else {
-                WorkingGlyph(tint: colorScheme.sceneInk, rotation: SessionSpecimen.of(session, matching: matchSpecimen).rotation)
+                // The rotation, or the phage once when something sent for this session just landed.
+                LandingWell(sessionID: session.id, tint: colorScheme.sceneInk,
+                            rotation: SessionSpecimen.of(session, matching: matchSpecimen).rotation)
             }
         case .card(let card, _):
             switch card {
-            case .failed: ContaminatedPlateWell(tint: colorScheme.sceneInk)
+            case .failed(let session): PlaqueOrPlateWell(session: session, tint: colorScheme.sceneInk)
             case .finished(let session): FinishedWell(session: session, tint: colorScheme.sceneInk, gestures: gestures)
             case .web: symbol("bell")
             case .notice(let notice): symbol(notice.symbol)

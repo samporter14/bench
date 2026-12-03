@@ -29,8 +29,10 @@ enum PanelDemo {
 
     static func session(_ state: SessionState, id: String = ids.primary, title: String, project: String,
                         minutes: Double, now: Date = Date()) -> SessionStatus {
+        // A finished demo turn completed, as a real one the capsid answers does.
         SessionStatus(id: id, projectID: "demo", projectName: project, title: title, state: state,
-                      updatedAt: now, startedAt: now.addingTimeInterval(-minutes * 60))
+                      updatedAt: now, startedAt: now.addingTimeInterval(-minutes * 60),
+                      ending: state == .finished ? .completed : nil)
     }
 
     /// Sets the made-up insights and files for `step` and says what the panel
@@ -67,7 +69,8 @@ enum PanelDemo {
     static func finish(_ working: SessionStatus, insights: PanelInsights = .shared,
                        finished: FinishedResults = .shared) -> LabCard {
         let done = SessionStatus(id: working.id, projectID: working.projectID, projectName: working.projectName,
-                                 title: working.title, state: .finished, updatedAt: Date(), startedAt: working.startedAt)
+                                 title: working.title, state: .finished, updatedAt: Date(), startedAt: working.startedAt,
+                                 ending: .completed)
         insights.showDemo(reviewers: [done.id: ReviewerCounts(standing: 0, fixed: 0, running: 0, reviews: 1)])
         finished.showDemo(files(oneFigure: false), for: done.id,
                           pictures: Dictionary(uniqueKeysWithValues: pictures(oneFigure: false)))

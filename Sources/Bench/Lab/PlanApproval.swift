@@ -437,7 +437,7 @@ final class PlanApprover: ObservableObject {
         /// Waits out a deadline; tests stand in for the clock.
         var wait: @MainActor (Duration) async -> Void = WriteDeadline.sleep
         /// The approval went through: a tap and the sent sound (Lab/SentFeedback.swift).
-        var landed: @MainActor () -> Void = SentFeedback.landed
+        var landed: @MainActor (String) -> Void = { SentFeedback.landed($0) }
         /// Holds the page awake for the approval, waking it if it sleeps (Web/PageSleep.swift).
         var holdPage: PageHold = PageHolds.none
 
@@ -744,7 +744,7 @@ final class PlanApprover: ObservableObject {
         log.notice("Approve from the card: \(String(describing: outcome), privacy: .public)")
         guard let message = outcome.message else {
             states[id] = .approved(shown)
-            dependencies.landed()
+            dependencies.landed(id)
             let pause = dependencies.approvedPause
             tasks[id] = Task { [weak self] in
                 try? await Task.sleep(for: pause)

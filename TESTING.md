@@ -362,6 +362,26 @@ answer from the phone: it goes through after a few seconds' wake, and the page s
 Click the Dock icon: the session you were in, signed in. Turn the switch back on with the window closed: the page
 loads at once and stays.
 
+## 2026-12-02, Capsid 1.1.8 (65): specimen moments, installed, not released
+
+Branch `specimen-moments` from main f0004f0. A capsid assembles in the Finished card's well (specimens with no
+closing gesture), a phage lands in the working well when a send lands, a plaque clears in the failure card's well;
+Settings → Specimens → "Answer with a specimen moment" (DESIGN.md, Specimen moments; docs/release-notes/1.1.8.md).
+
+- ✅ `swift test`: 5042 tests in 641 suites pass, among them 18 new (`CapsidAssemblyTests`, `PhageLandingTests`,
+  `PlaqueClearingTests`, `MomentScheduleTests`, `SpecimenMomentsStoreTests`).
+- ✅ `SpecimenMomentsSnapshotTests` with `CAPSID_SNAPSHOT_DIR=~/Downloads/capsid-specimen-moments`: strips, GIFs at
+  2× (the phage also at 4× and half speed, the plaque also at 24 pt), and the cards in place, light and dark; with
+  the setting off the failure and Finished cards are the contaminated plate and the plate, as before.
+- ✅ `--demo specimens`: the new checkbox and its two-line caption fit, nothing clipped.
+- ✅ `--demo sent` on the built app, captured by window id every 0.6 s: the phage plays in the working well, then
+  the rotation takes over.
+- ✅ `Scripts/build-app.sh`: 1.1.8 (65), signed with Solanum Code Signing. Installed the install.sh way, by hand:
+  the running 1.1.7 quit with TERM, the old Capsid.app.previous to the Trash, 1.1.7 moved to Capsid.app.previous,
+  the new copy put in and opened (`open -g`); it runs as 1.1.8.
+- ⏳ **Live**: a real Approve or card reply followed by the working face (the phage within 5 s), a real finish of a
+  specimen with no gesture (the capsid) and a real failure (the plaque), on screen.
+
 ## 2026-11-19, Capsid 1.1.7 (64): Claude Science 0.1.73's cards, installed, not released
 
 What Claude Science 0.1.73 added to `pending_input_requests` was read from the daemon binary and its web bundle
